@@ -1,0 +1,62 @@
+<!-- templates/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Automated Diagnostic System</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <header>
+      <h1>🩺 Automated Diagnostic System</h1>
+      <p>
+        Upload a lab report (PDF) and get a quick AI + rule-based diagnosis.
+      </p>
+    </header>
+
+    <main class="container">
+      <form
+        action="/predict"
+        method="POST"
+        enctype="multipart/form-data"
+        class="card"
+      >
+        <label for="pdf_file">Choose lab report (PDF)</label>
+        <input
+          type="file"
+          name="pdf_file"
+          id="pdf_file"
+          accept=".pdf"
+          required
+        />
+
+        <div class="actions">
+          <button type="submit" class="btn">Analyze Report</button>
+        </div>
+      </form>
+
+      <section class="info card">
+        <h3>How it works</h3>
+        <ol>
+          <li>
+            Upload a PDF lab report (HGB / Glucose / Blood Pressure should be
+            present)
+          </li>
+          <li>
+            The system extracts values, runs rule-based checks and ML model
+          </li>
+          <li>
+            Results and explanation are shown — downloadable report can be added
+          </li>
+        </ol>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2025 Automated Diagnostic System</p>
+    </footer>
+  </body>
+</html>

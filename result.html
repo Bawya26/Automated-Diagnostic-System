@@ -1,0 +1,43 @@
+<!-- templates/result.html -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Diagnosis Result</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <main class="container">
+      <div class="result-card">
+        <h2>🧠 Diagnosis Result</h2>
+
+        <div class="result-row">
+          <span class="label">Predicted Condition:</span>
+          <span class="value">{{ condition }}</span>
+        </div>
+
+        <div class="result-row">
+          <span class="label">Explanation:</span>
+          <div class="value explanation">{{ explanation }}</div>
+        </div>
+
+        <div class="result-row">
+          <span class="label">Symptoms/Values:</span>
+          <span class="value">{{ symptoms }}</span>
+        </div>
+
+        <div class="result-row">
+          <span class="label">Age:</span>
+          <span class="value">{{ age }}</span>
+        </div>
+
+        <div class="buttons">
+          <a class="btn" href="/">← Back to Home</a>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
